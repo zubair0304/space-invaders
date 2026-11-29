@@ -4,3 +4,50 @@ import pygame
 BARRIER_COUNT = 4
 SIZE_OF_BLOCK = 8
 COLOUR_OF_BARRIER = (50,205,50)
+
+BARRIER_PATTERN = [
+   "111111111",
+   "111111111",
+   "111111111",
+   "111111111",
+   "011000011",
+   "011000011",
+]
+
+
+BARRIER_WIDTH = len(BARRIER_PATTERN[0]) * SIZE_OF_BLOCK
+BARRIER_TOP = 530
+
+# Implementating a single barrier block
+
+def implement_block(x,y):
+    return pygame.Rect(x,y,SIZE_OF_BLOCK,SIZE_OF_BLOCK)
+
+
+
+
+
+# Implement blocks for one barrier 
+def implement_barrier(x,y):
+    blocks = []
+
+    for row in range (len(BARRIER_PATTERN)):
+        for column in range (len(BARRIER_PATTERN[row])):
+            if BARRIER_PATTERN[row][column] == "1":
+               block_x = x + column * SIZE_OF_BLOCK
+               block_y = y + row * SIZE_OF_BLOCK
+               blocks.append(implement_block(block_x,block_y))
+
+    return blocks
+
+
+
+# Create all four barriers 
+def implement_every_barrier(screen_width):
+    blocks = []
+    gap = (screen_width - BARRIER_COUNT * BARRIER_WIDTH) // (BARRIER_COUNT + 1)
+
+    for i in range(BARRIER_COUNT):
+        x = gap + i * (BARRIER_WIDTH + gap)
+        blocks.extend(implement_barrier(x,BARRIER_TOP))
+    return blocks 
