@@ -1,5 +1,7 @@
 import pygame
-from barriers import implement_every_barrier, COLOUR_OF_BARRIER
+from barriers import implement_every_barrier, COLOUR_OF_BARRIER,damage_barriers
+
+
 
 pygame.init()
 
@@ -19,6 +21,12 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
+        if event.type == pygame.MOUSEBUTTONDOWN:
+             mouse_x,mouse_y = event.pos    
+             bullet_rect = pygame.Rect(mouse_x,mouse_y,4,8)
+             damage_barriers(blocks,bullet_rect)
+            
+            
     screen.fill((0,0,0))
 
     for block in blocks:

@@ -51,3 +51,14 @@ def implement_every_barrier(screen_width):
         x = gap + i * (BARRIER_WIDTH + gap)
         blocks.extend(implement_barrier(x,BARRIER_TOP))
     return blocks 
+
+
+
+# Check for bullet collision or damage
+def damage_barriers(blocks,bullet_rect):
+    for block in blocks: 
+        if block.colliderect(bullet_rect):
+           blocks.remove(block)
+           return True
+    return False
+                
