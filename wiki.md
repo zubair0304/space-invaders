@@ -4,18 +4,6 @@ Requirement 1 – Destiny Godwin
 Requirement 2 – Density Godwin
 Requirement 3 – Zubair Mohmoud
 
-Requirement 1 – Invaders
-Destiny Godwin
-Design and Implementation – To be completed
-Development progress (branch, issues and commits) – To be completed
-Testing Results and Evidence – To be completed	
-
-Requirement 2 – Player and Projectiles
-Destiny Godwin
-Design and Implementation – To be completed
-Development log (branch, issues and commits) – To be completed
-Testing results and evidence – to be completed
-
 Requirement 3 – Destructible barriers
 Zubair Mohmoud
 Branch – features/barriers  
@@ -32,10 +20,6 @@ Commits:
 0232275 – Developed and made the barrier collision handing and added comments to the code.
 These commits show the development from the start to the end from when the barrier design started all the way to the testing.
 
-
-
-
-
 Testing:
 The barrier functionality was tested on its own using demo_barriers.py wherever the mouse clicks stimulated projectile impacts. This shows that the four green barriers slowly diminished when hit.
 Automated testing was carried out using pytest in test_barriers.py
@@ -49,4 +33,4 @@ All five automated tests passed in 18 seconds. There will be more testing done a
 
 
 Integration and Final Testing:
-To be completed
+We integrated the work together and put the codes together and committed and tested it to make sure everything was working.
