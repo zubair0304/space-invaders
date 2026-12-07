@@ -647,6 +647,7 @@ class SpaceInvaders:
 
         pygame.draw.line(self.screen, (40, 40, 70), (0, 62), (SCREEN_WIDTH, 62), 2)
 
+    # Destiny: Designed the Main Menu UI
     def draw_menu(self):
         title = self.font_big.render("SPACE INVADERS", True, PLAYER_COLOUR)
         self.screen.blit(title, title.get_rect(center=(SCREEN_WIDTH // 2, 130)))
