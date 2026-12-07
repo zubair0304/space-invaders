@@ -5,6 +5,8 @@ BARRIER_COUNT = 4
 SIZE_OF_BLOCK = 8
 COLOUR_OF_BARRIER = (50,205,50)
 
+
+# 0 repesents the empty space and 1 shows a solid barrier block
 BARRIER_PATTERN = [
    "111111111",
    "111111111",
@@ -14,17 +16,14 @@ BARRIER_PATTERN = [
    "011000011",
 ]
 
-
+# calcuates the full width of one barrier in pixels
 BARRIER_WIDTH = len(BARRIER_PATTERN[0]) * SIZE_OF_BLOCK
+# barriers starting vertical position
 BARRIER_TOP = 530
 
 # Implementating a single barrier block
-
 def implement_block(x,y):
     return pygame.Rect(x,y,SIZE_OF_BLOCK,SIZE_OF_BLOCK)
-
-
-
 
 
 # Implement blocks for one barrier 
@@ -39,7 +38,6 @@ def implement_barrier(x,y):
                blocks.append(implement_block(block_x,block_y))
 
     return blocks
-
 
 
 # Create all four barriers 
