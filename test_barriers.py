@@ -9,7 +9,7 @@ def test_barrier_created():
 
 def test_collision_of_bullets():
            blocks = implement_every_barrier(900)
-           bullet = pygame.Rect(122,530,4,8)
+           bullet = pygame.Rect(122,420,4,8)
            assert damage_barriers(blocks,bullet)
            assert len(blocks) == 175
 
@@ -21,8 +21,8 @@ def test_missed_bullet():
 
 def test_repeat_of_damage():
     blocks = implement_every_barrier(900)
-    bullet1 = pygame.Rect(122,530,4,8)
-    bullet2 = pygame.Rect(130,530,4,8)
+    bullet1 = pygame.Rect(122,420,4,8)
+    bullet2 = pygame.Rect(130,420,4,8)
     assert damage_barriers(blocks,bullet1)
     assert damage_barriers(blocks,bullet2)
     assert len(blocks) == 174

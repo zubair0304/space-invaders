@@ -19,7 +19,7 @@ BARRIER_PATTERN = [
 # calcuates the full width of one barrier in pixels
 BARRIER_WIDTH = len(BARRIER_PATTERN[0]) * SIZE_OF_BLOCK
 # barriers starting vertical position
-BARRIER_TOP = 530
+BARRIER_TOP = 420
 
 # Implementating a single barrier block
 def implement_block(x,y):

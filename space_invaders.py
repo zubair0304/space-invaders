@@ -7,6 +7,7 @@ import sys
 import wave
 
 import pygame
+from barriers import implement_every_barrier,damage_barriers, COLOUR_OF_BARRIER
 
 # ======================================================================
 #  CONFIGURATION
@@ -22,7 +23,6 @@ SAMPLE_RATE   = 22050
 BLACK             = (8, 8, 16)
 WHITE             = (235, 235, 245)
 STAR_COLOUR       = (70, 70, 110)
-BARRIER_COLOUR    = (60, 220, 100)
 PLAYER_COLOUR     = (90, 240, 140)
 PLAYER_BULLET_COL = (255, 245, 140)
 ALIEN_BULLET_COL  = (255, 90, 90)
@@ -36,10 +36,9 @@ BTN_BG_NORMAL     = (15, 15, 25)
 BTN_BORDER_NORMAL = (60, 60, 90)
 
 # ------------------------------- barriers -----------------------------
-BARRIER_COUNT = 4
-BARRIER_BLOCK = 8
+
 BARRIER_TOP   = 420
-BARRIER_BLAST = 14
+
 
 # -------------------------------- fleet -------------------------------
 FLEET_COLS       = 6
@@ -85,10 +84,6 @@ OCTOPUS_PATTERN = [
 PLAYER_PATTERN = [
     ".....X.....", "....XXX....", "....XXX....", ".XXXXXXXXX.",
     "XXXXXXXXXXX", "XXXXXXXXXXX", "XXXXXXXXXXX", "XXXXXXXXXXX",
-]
-BARRIER_PATTERN = [
-    "..XXXXX..", ".XXXXXXX.", "XXXXXXXXX",
-    "XXXXXXXXX", "XXXXXXXXX", "XXX...XXX",
 ]
 
 MENU_ITEMS = ["PLAY", "SETTINGS", "QUIT"]
@@ -336,7 +331,8 @@ class SpaceInvaders:
         self.fleet_direction = 1
         self.fleet_speed     = FLEET_BASE_SPEED
         self.invader_fire_timer = 1.6
-        self.barriers           = self.create_barriers()
+        self.barriers = implement_every_barrier(SCREEN_WIDTH)
+
 
         self.restart_delay = 0.8
         self.state         = "playing"
@@ -356,23 +352,6 @@ class SpaceInvaders:
                 row_index += 1
         return invaders
 
-    def create_barriers(self):
-        cols  = len(BARRIER_PATTERN[0])
-        width = cols * BARRIER_BLOCK
-        spacing = (SCREEN_WIDTH - BARRIER_COUNT * width) / (BARRIER_COUNT + 1)
-
-        barriers = []
-        for index in range(BARRIER_COUNT):
-            left = spacing + index * (width + spacing)
-            blocks = []
-            for r, row in enumerate(BARRIER_PATTERN):
-                for c, char in enumerate(row):
-                    if char == "X":
-                        blocks.append(pygame.Rect(left + c * BARRIER_BLOCK,
-                                                  BARRIER_TOP + r * BARRIER_BLOCK,
-                                                  BARRIER_BLOCK, BARRIER_BLOCK))
-            barriers.append(blocks)
-        return barriers
 
     def handle_keydown(self, key):
         if self.state == "menu":
@@ -587,17 +566,8 @@ class SpaceInvaders:
                 self.alien_bullets.remove(bullet)
                 self.lose_life()
 
-    def damage_barriers(self, rect):
-        for blocks in self.barriers:
-            for block in blocks:
-                if rect.colliderect(block):
-                    self.explode_barrier(blocks, block.center)
-                    return True
-        return False
-
-    def explode_barrier(self, blocks, centre):
-        cx, cy = centre
-        blocks[:] = [b for b in blocks if math.hypot(b.centerx - cx, b.centery - cy) > BARRIER_BLAST]
+    def damage_barriers(self,rect):
+        return damage_barriers(self.barriers,rect)
 
     def lose_life(self):
         self.lives -= 1
@@ -625,9 +595,9 @@ class SpaceInvaders:
             self.draw_settings()
             return
 
-        for blocks in self.barriers:
-            for block in blocks:
-                pygame.draw.rect(self.screen, BARRIER_COLOUR, block)
+        for block in self.barriers:
+            pygame.draw.rect(self.screen,COLOUR_OF_BARRIER,block)
+ 
         for inv in self.invaders:
             self.screen.blit(inv.sprite, inv.rect)
         for b in self.player_bullets: b.draw(self.screen)
