@@ -280,6 +280,7 @@ class SpaceInvaders:
         except pygame.error:
             pass
 
+    # Destiny: Audio integration
     def _init_bg_music(self):
         self.has_external_music = False
         try:
